@@ -1,0 +1,38 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Friends" %>
+
+<h1>Friends List</h1>
+
+<div id="friends">
+  <table class="table table-striped table-bordered table-hover">
+    <thead>
+      <tr>
+        <% Friend.column_names.each do |column| %> 
+          <% unless ['id', 'created_at', 'updated_at'].include?(column)%>
+            <th scope="col"><%= column.titleize %></th>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @friends.each do |friend| %>
+      <tr id="<%= dom_id friend %>">
+        <td><%= friend.first_name %></td>
+        <td><%= friend.last_name %></td>
+        <td><%= friend.email %></td>
+        <td><%= friend.phone %></td>
+        <td><%= friend.twitter %></td>
+        <td><%= link_to "Show", friend %></td>
+        <td><%= link_to "Edit", edit_friend_path(friend) %></td>
+        <td>
+          <%= link_to 'Delete', friend, method: :delete, data: { confirm: 'Are
+          you sure?' } %>
+        </td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "New friend", new_friend_path, class:"btn btn-secondary" %>
