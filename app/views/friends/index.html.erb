@@ -17,18 +17,21 @@
     </thead>
     <tbody>
       <% @friends.each do |friend| %>
+      <% if friend.user == current_user%>
       <tr id="<%= dom_id friend %>">
         <td><%= friend.first_name %></td>
         <td><%= friend.last_name %></td>
         <td><%= friend.email %></td>
         <td><%= friend.phone %></td>
         <td><%= friend.twitter %></td>
+        <td><%= friend.user_id %><td>
         <td><%= link_to "Show", friend %></td>
         <td><%= link_to "Edit", edit_friend_path(friend) %></td>
         <td>
           <%= button_to 'Delete', friend_path(friend), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: "btn btn-danger btn-sm" %>
         </td>
       </tr>
+      <% end %>
       <% end %>
     </tbody>
   </table>
